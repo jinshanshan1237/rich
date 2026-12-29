@@ -139,6 +139,12 @@ def test_downgrade() -> None:
     assert Color.parse("#404142").downgrade(ColorSystem.EIGHT_BIT) == Color(
         "#404142", ColorType.EIGHT_BIT, 237, None
     )
+    assert Color.parse("#5f5f5f").downgrade(ColorSystem.EIGHT_BIT) == Color(
+        "#5f5f5f", ColorType.EIGHT_BIT, 59, None
+    )
+    assert Color.parse("#808080").downgrade(ColorSystem.EIGHT_BIT) == Color(
+        "#808080", ColorType.EIGHT_BIT, 244, None
+    )
 
     assert Color.parse("#ff0000").downgrade(ColorSystem.EIGHT_BIT) == Color(
         "#ff0000", ColorType.EIGHT_BIT, 196, None
