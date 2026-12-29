@@ -524,6 +524,16 @@ def test_export_html() -> None:
     assert html == expected
 
 
+def test_export_html_escapes_link_url() -> None:
+    payload = 'https://example.org/" onmouseover="alert(1)'
+    for inline_styles in (False, True):
+        console = Console(record=True, width=100)
+        console.print(Text("Click", style=Style(link=payload)))
+        html = console.export_html(inline_styles=inline_styles)
+        assert '" onmouseover="' not in html
+        assert "&quot; onmouseover=&quot;" in html
+
+
 def test_export_html_inline() -> None:
     console = Console(record=True, width=100)
     console.print("[b]foo [link=https://example.org]Click[/link]")
